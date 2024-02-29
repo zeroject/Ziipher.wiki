@@ -1,14 +1,15 @@
+```csharp
 using System;
 
-public class BreadRecipe
-{
-    // Ingredients as properties
-    public double LukewarmWater { get; set; } // in grams
-    public double VegetableOil { get; set; } = 50; // in grams
-    public double HoneyOrSubstitute { get; set; } // in grams, honey, molasses, or maple syrup
-    public double WholeWheatFlour { get; set; } = 397; // in grams
-    public double InstantYeast { get; set; } = 2.5; // in teaspoons
-    public double DryMilk { get; set; } = 28; // in grams
+public class BreadRecipe 
+{ 
+    // Ingredients as properties 
+    public double LukewarmWater { get; set; } // in grams 
+    public double VegetableOil { get; set; } = 50; // in grams 
+    public double HoneyOrSubstitute { get; set; } // in grams, honey, molasses, or maple syrup 
+    public double WholeWheatFlour { get; set; } = 397; // in grams 
+    public double InstantYeast { get; set; } = 2.5; // in teaspoons 
+    public double DryMilk { get; set; } = 28; // in grams 
     public double TableSalt { get; set; } = 8; // in grams
 
     public BreadRecipe(double water, double sweetener)
@@ -46,10 +47,10 @@ public class BreadRecipe
     }
 }
 
-class Program
-{
-    static void Main(string[] args)
-    {
+class Program 
+{ 
+    static void Main(string[] args) 
+    { 
         BreadRecipe myBread = new BreadRecipe(241, 85); // Adjust values based on the specific recipe needs.
 
         myBread.PrepareDough();
