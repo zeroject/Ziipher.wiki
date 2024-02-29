@@ -1,19 +1,61 @@
-### Instructions
+using System;
 
-1. Weigh your flour; or measure it by gently spooning it into a cup, then sweeping off any excess.
-   
-2. In a large bowl or the bowl of your stand mixer, combine all of the ingredients and stir just until the dough starts to leave the sides of the bowl. Let it rest for 20 to 30 minutes; this gives the flour a chance to absorb some of the liquid and the bran to soften, making the dough easier to knead.
-   
-3. If kneading by hand, transfer the dough to a lightly greased surface, oil your hands, and knead it for 6 to 8 minutes, or until it's smooth and supple. If kneading in a stand mixer, attach the dough hook and knead for 5 to 7 minutes at low speed, until the dough is soft and smooth. Adjust its consistency with additional flour or water, if necessary.
-   
-4. Transfer the dough to a lightly greased bowl, cover it, and let it rise until puffy though not necessarily doubled in bulk, 1 to 2 hours.
+public class BreadRecipe
+{
+    // Ingredients as properties
+    public double LukewarmWater { get; set; } // in grams
+    public double VegetableOil { get; set; } = 50; // in grams
+    public double HoneyOrSubstitute { get; set; } // in grams, honey, molasses, or maple syrup
+    public double WholeWheatFlour { get; set; } = 397; // in grams
+    public double InstantYeast { get; set; } = 2.5; // in teaspoons
+    public double DryMilk { get; set; } = 28; // in grams
+    public double TableSalt { get; set; } = 8; // in grams
 
-### Ingredients
+    public BreadRecipe(double water, double sweetener)
+    {
+        LukewarmWater = water;
+        HoneyOrSubstitute = sweetener;
+    }
 
-- 1 to 1 1/8 cups (227g to 255g) lukewarm water*
-- 1/4 cup (50g) vegetable oil
-- 1/4 cup (85g) honey, molasses, or maple syrup
-- 3 1/2 cups (397g) King Arthur White Whole Wheat Flour
-- 2 1/2 teaspoons instant yeast, or 1 packet active dry yeast dissolved in 2 tablespoons of the water in the recipe
-- 1/4 cup (28g) King Arthur Baker's Special Dry Milk or nonfat dry milk
-- 1 1/4 teaspoons (8g) table salt
+    public void PrepareDough()
+    {
+        Console.WriteLine("Weigh your flour or measure it by gently spooning it into a cup, then sweeping off any excess.");
+
+        Console.WriteLine("In a large bowl or the bowl of your stand mixer, combine all of the ingredients.");
+        Console.WriteLine("Stir just until the dough starts to leave the sides of the bowl.");
+        Console.WriteLine("Let it rest for 20 to 30 minutes; this gives the flour a chance to absorb some of the liquid and the bran to soften, making the dough easier to knead.");
+    }
+
+    public void KneadDough(bool byHand)
+    {
+        if (byHand)
+        {
+            Console.WriteLine("Transfer the dough to a lightly greased surface, oil your hands, and knead it for 6 to 8 minutes, or until it's smooth and supple.");
+        }
+        else
+        {
+            Console.WriteLine("If kneading in a stand mixer, attach the dough hook and knead for 5 to 7 minutes at low speed, until the dough is soft and smooth.");
+        }
+
+        Console.WriteLine("Adjust its consistency with additional flour or water, if necessary.");
+    }
+
+    public void LetItRise()
+    {
+        Console.WriteLine("Transfer the dough to a lightly greased bowl, cover it, and let it rise until puffy though not necessarily doubled in bulk, 1 to 2 hours.");
+    }
+}
+
+class Program
+{
+    static void Main(string[] args)
+    {
+        BreadRecipe myBread = new BreadRecipe(241, 85); // Adjust values based on the specific recipe needs.
+
+        myBread.PrepareDough();
+        myBread.KneadDough(byHand: true);
+        myBread.LetItRise();
+
+        Console.WriteLine("Bread is ready to be baked.");
+    }
+}
